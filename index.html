@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Pitt Street, floor by floor</title>
+<meta name="description" content="An indicative 3D model of an end-of-terrace building on Pitt Street, Barnsley, floor by floor, with about 1 km of surroundings.">
+<style>*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FAF9F6;color:#1E2226;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:26px;line-height:1.25;font-weight:650;margin:0 0 6px;letter-spacing:-.01em}
+.kicker{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#7A7F84;margin:0 0 6px;font-weight:600}
+.note{margin:0 0 18px;color:#5B6168;font-size:15px;max-width:760px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;border:1px solid #D9D6CF;background:#fff;color:#2A2F33;cursor:pointer}
+.seg button.on{background:#1E2226;border-color:#1E2226;color:#fff}
+.seg2 button.on{background:#E9E6DF;border-color:#BDB8AE;color:#1E2226}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;align-items:center;font-size:13px;color:#5B6168}
+.opts .grp{display:flex;align-items:center;gap:6px}
+.opts .grp>b{font-weight:600;color:#7A7F84;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.opts .seg button{font-size:13px;padding:5px 11px}
+.btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid #D9D6CF;background:#fff;color:#2A2F33;cursor:pointer}
+.seg button:focus-visible,.btn:focus-visible,.chip:focus-within{outline:2px solid #3B6FB6;outline-offset:2px}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#EFEEEA;border:1px solid #E2E0DA;aspect-ratio:16/10;min-height:360px;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+.hint{font-size:12.5px;color:#6B7075}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid #D9D6CF;background:#fff;color:#2A2F33;cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip i{width:10px;height:10px;border-radius:3px;border:1.5px solid #9BA0A6;background:#fff;display:inline-block;flex:none}
+.chip.on i{background:var(--c,#1E2226);border-color:var(--c,#1E2226)}
+.chip:not(.on){color:#8A8F94}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:12.5px;color:#4B5157}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.lgd i.o{background:transparent;border:2px solid}
+.rlabs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+.pin .t{position:absolute;left:0;bottom:7px;transform:translateX(-50%);white-space:nowrap;font:600 10.5px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2937;background:rgba(255,255,255,.88);padding:2px 6px;border-radius:6px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.15);display:flex;align-items:center;gap:5px}
+.pin .t b{font-weight:500;font-size:9px;color:#4b5563;display:block}
+.pin .stem{position:absolute;left:-.5px;top:-6px;width:1px;height:7px;background:rgba(30,34,38,.35)}
+.pin.subj .t{background:#14306b;color:#fff;font-size:11.5px;padding:3px 9px 3px 7px;border-radius:999px;bottom:9px;box-shadow:0 2px 6px rgba(20,48,107,.45)}
+.pin.subj .t:before{content:"";width:8px;height:8px;border-radius:50%;background:#5b9bff;border:1.5px solid #fff;flex:none}
+.pin.sch{pointer-events:auto;cursor:pointer}
+.pin.sch .n{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pin.sch .t{bottom:14px;font-weight:600}
+.pin.sch.sel .n{box-shadow:0 0 0 3px rgba(20,24,32,.55)}
+.pin.stn .t{padding:2px 6px 2px 3px}
+.pin.stn.minor .t{font-weight:500;font-size:9.5px;padding:1px 5px 1px 2px}
+.sg{width:14px;height:14px;display:block;flex:none}
+.pin.rd .t{bottom:0;transform:translate(-50%,50%);background:#92400e;color:#fff;letter-spacing:.02em;font-size:9.5px;padding:1px 5px}
+.pin.st .t{bottom:0;transform:translate(-50%,50%);background:transparent;box-shadow:none;color:#4b5563;font-weight:500;font-size:9.5px;letter-spacing:.01em;padding:0;text-shadow:0 0 3px #efeeea,0 0 3px #efeeea,0 0 2px #efeeea}
+.pin.ring .t{bottom:0;transform:translate(-50%,50%);background:transparent;box-shadow:none;color:#6a7076;font-weight:500;font-size:9.5px;padding:0}
+.info{position:absolute;left:12px;bottom:12px;max-width:min(340px,calc(100% - 24px));background:rgba(255,255,255,.94);border:1px solid #E2E0DA;border-radius:12px;padding:10px 32px 10px 12px;font-size:12.5px;box-shadow:0 4px 18px rgba(0,0,0,.12);display:none;z-index:3}
+.info.open{display:block}
+.info .it{font-weight:650;font-size:13.5px;margin:0 0 1px}
+.info .ik{color:#6B7075;font-size:11.5px;margin:0 0 5px}
+.info table{border-collapse:collapse;width:100%}
+.info td{padding:2px 0;vertical-align:top;border-top:1px solid rgba(0,0,0,.07)}
+.info td:first-child{color:#6B7075;width:70px;padding-right:8px}
+.info .x{position:absolute;right:6px;top:4px;border:0;background:transparent;font-size:18px;line-height:1;color:#6B7075;cursor:pointer;padding:4px 6px}
+.info p{margin:5px 0 0;color:#3a4045;font-size:12px}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A7F84;font-size:14px;background:#EFEEEA;z-index:4}
+section.blk{margin-top:26px;padding-top:18px;border-top:1px solid #E2E0DA}
+section.blk h2{font-size:17px;margin:0 0 8px;font-weight:620}
+section.blk .sub{margin:0 0 12px;color:#5B6168;font-size:14px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.gh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7A7F84;font-weight:600;margin:16px 0 8px}
+.sc{background:#fff;border:1px solid #E2E0DA;border-radius:12px;padding:12px 14px;font-size:13.5px;cursor:pointer}
+.sc.sel{border-color:#1E2226;box-shadow:0 0 0 1px #1E2226}
+.sc .sh{display:flex;gap:10px;align-items:flex-start}
+.sc .num{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:700 11.5px/22px system-ui,sans-serif;text-align:center;margin-top:1px}
+.sc h3{margin:0;font-size:14.5px;line-height:1.3;font-weight:620}
+.sc .st{font-size:12px;color:#5B6168;margin-top:1px}
+.sc .hd{margin:8px 0 6px;color:#2A2F33}
+.sc dl{margin:0;font-size:12.5px;color:#3A4045}
+.sc dt{font-weight:600;margin-top:5px;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:#7A7F84}
+.sc dd{margin:1px 0 0}
+.sc .nt{margin:8px 0 0;color:#6B7075;font-size:12px}
+.sc .src{margin:8px 0 0;font-size:12px;color:#4B5157}
+.sc .src a{color:#245a9c}
+.getting table{width:100%;border-collapse:collapse;font-size:13px}
+.getting th,.getting td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.getting td.n,.getting th.n{text-align:right;white-space:nowrap}
+.getting .src{font-size:12px;color:#5b6168;margin-top:8px;max-width:760px}
+.about{max-width:760px}
+.about ul{margin:0;padding-left:18px;color:#3A4045;font-size:14.5px}
+.about li{margin:5px 0}
+footer{margin-top:24px;color:#8A8F94;font-size:12.5px;max-width:760px}
+@media (max-width:560px){main{padding:18px 14px 32px}h1{font-size:21px}.seg button{font-size:13px;padding:6px 11px}.stage{aspect-ratio:4/5;min-height:420px}.info{left:8px;bottom:8px;right:8px;max-width:none}.pin .t{font-size:9.5px;padding:1px 4px}.pin.subj .t{font-size:10.5px}.pin.stn.minor .t,.pin.st .t{font-size:8.5px}}
+.pin.fl .t{background:#1E2226;color:#fff;font-size:11px;padding:3px 8px;flex-direction:column;gap:0}.pin.fl .t b{color:#d6d3cc;font-weight:500}.tag{font-size:13px;color:#6B7075;align-self:center}
+.pin.mw .t{background:#2f5fae}.pin.jn .t{background:#fff;color:#1f2937;padding:2px 6px 2px 2px}.pin.jn .jr{background:#2f5fae;color:#fff;border-radius:4px;padding:1px 4px;font-weight:700}.pin.lm .t{background:#1E2226;color:#fff;font-weight:600}.pin.cp .t{background:#fff;color:#1E2226;border:1px solid #c9c4b8}.pin.rm .t{background:rgba(255,255,255,.92);color:#2A2F33;font-weight:600;font-size:10px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<main>
+<p class="kicker">Barnsley town centre</p>
+<h1>Pitt Street, floor by floor</h1>
+<p class="note">An end-of-terrace stone office building on Pitt Street, over four floors from lower ground to second, with its car park, shown as it stands today. Layout indicative: no floor plans are published, so the internal layout is an estimate.</p>
+<div class="bar">
+  <div class="seg" id="views"><button data-v="whole" class="on">Whole</button><button data-v="roof">Roof off</button><button data-v="S">Second</button><button data-v="F">First</button><button data-v="G">Ground</button><button data-v="LG">Lower ground</button></div>
+  <span class="tag">Shown as existing</span>
+</div>
+<div class="stage" id="stage"><canvas id="cv"></canvas><div class="rlabs" id="labs"></div><div class="loading" id="load">Loading the model…</div></div>
+<div class="tools">
+  <button class="btn" id="wider">Wider area</button><button class="btn" id="zin">Zoom in</button><button class="btn" id="zout">Zoom out</button><button class="btn" id="reset">Reset view</button>
+  <span class="hint">Wider area zooms out to the M1 · Drag to orbit · right-drag, Shift-drag or two fingers to pan · scroll or pinch to zoom</span>
+</div>
+<div class="opts" style="margin-top:12px"><div class="grp"><b>Stations</b><div class="seg" id="stn"><button data-t="major" class="on">Major stations</button><button data-t="all">All stations</button></div></div></div>
+<div class="layers" id="layers" aria-label="Layers"></div>
+<section class="blk getting"><h2>Getting there on foot</h2>
+<table><thead><tr><th>Place</th><th class="n">Walk</th><th class="n">Time</th></tr></thead><tbody id="walk"></tbody></table>
+<p class="src">Foot routes from OpenStreetMap routing (OSRM, foot profile, routing.openstreetmap.de) from the front steps on Pitt Street. Minutes at 80 m a minute (4.8 km/h). Each route starts at the nearest footpath, about 3 m from the steps. Routes to the Town Hall, The Glass Works and Barnsley Civic end at the nearest path, about 20 m from the point used. Map data © OpenStreetMap contributors.</p></section>
+<section class="blk about"><h2>What the model shows</h2><ul>
+<li><b>Floors</b>: four floors, lower ground, ground, first and second, as the sale particulars describe. Net internal areas on the floor labels come from the particulars: lower ground 83.9 m², ground 56.4 m², first 55.7 m², second 53.2 m². No floor plans are published (the Rightmove listing says “No floor / site plan”, the agent’s brochure has none, and the council planning register has no drawings for this building), so the <b>stair, the partition between the two front rooms and the rear room are estimates</b>, labelled “est.” on each floor.</li>
+<li><b>Footprint</b>: traced from the Ordnance Survey block plan in a 2014 planning application for the adjoining houses, which labels this building. It matches the OpenStreetMap outline to within about 0.3 m. The split between the full-height main range and the rear single-storey part is read from LiDAR.</li>
+<li><b>Heights</b>: eaves, ridge and the rear single-storey roof are from Environment Agency LiDAR (1 m surface minus terrain). The floor levels are <b>estimated</b> from the front photograph and the street and yard levels: lower ground about 0.7 m below the pavement, ground at the top of the front steps and level with the rear yard. Solid stone walls are drawn at an <b>estimated</b> 450 mm.</li>
+<li><b>Outside</b>: front windows, door, steps, front area and railings are placed from the listing photograph; sizes are <b>estimated</b>. The roof shape (rising from the front eaves to a ridge, with a rear offshoot) is read from LiDAR and is <b>estimated</b>. Side and rear windows are not modelled because no photographs of them are published.</li>
+<li><b>Car park and rear yard</b>: the car park beside the building is not mapped in OpenStreetMap. Its extent comes from the gap between the building and the church next door, and the listing’s “parking for approximately 10 vehicles”. The tarmac, the 10 bays, the entrance from Pitt Street, the walls and the rear yard boundary are <b>estimated</b>. The cars are illustrative.</li>
+<li><b>Wider area</b>: out to the M1 (junctions 36, 37 and 38) with motorways in blue and main A-roads in amber, drawn wider than true scale so they read at that distance, plus the railway, parks and water, from OpenStreetMap (Geofabrik extract, December 2026).</li>
+<li><b>Surroundings</b>, out to 1 km (use “Wider area”): plain blocks from OpenStreetMap footprints, with heights from LiDAR where available and otherwise from storey counts or a default (those are estimates). Ground is the LiDAR terrain model, at 1 m close to the building and 10 m further out. Roads and paths are drawn at typical widths for their class, so widths are <b>estimated</b>. Parks, water and rail are from OpenStreetMap.</li>
+<li><b>Stations and stops</b>: Barnsley Interchange (rail) and the Transport Interchange (bus station) are the major stations; All stations adds the bus stops from OpenStreetMap.</li>
+</ul></section>
+<footer>Sources: sale particulars (floor areas and photograph, used for reference only and not reproduced), Ordnance Survey block plan in Barnsley Council planning application 2014/0799. Not to scale for measurement and not a statement of title or value. Map data © OpenStreetMap contributors (ODbL). Contains Environment Agency LiDAR Composite data © Environment Agency and database right, Open Government Licence v3.0.</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
